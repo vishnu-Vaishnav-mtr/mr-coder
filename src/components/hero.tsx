@@ -53,7 +53,7 @@ export function Hero() {
                     </motion.h1>
                     <Typewriter text="I build fast and stunning digital experiences." />
                     <p className="max-w-xl text-base text-foreground/70 md:text-lg">
-                        I design, develop, and improve eCommerce websites that are built to sell. From the first line of code, I focus on speed, a smooth user experience, and clear brand messaging.
+                        I design, develop, and improve E-commerce websites that are built to sell. From the first line of code, I focus on speed, a smooth user experience, and clear brand messaging.
                     </p>
                     <div className="flex flex-col sm:flex-row flex-wrap items-center sm:items-center gap-4 sm:gap-3 w-full sm:w-auto mt-4 sm:mt-0">
                         <Link href="#projects" className="button-primary w-full sm:w-auto text-center">

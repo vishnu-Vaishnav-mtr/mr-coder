@@ -56,11 +56,11 @@ export default function Home() {
           </ViewportLoader>
         </div>
 
-        <div id="testimonials">
+        {/* <div id="testimonials">
           <ViewportLoader minHeight="400px">
             <Testimonials />
           </ViewportLoader>
-        </div>
+        </div> */}
 
         <div id="contact">
           <Contact />
