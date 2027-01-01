@@ -20,9 +20,6 @@ export function TiltCard({ children, className, onClick }: TiltCardProps) {
     const rotateX = useTransform(mouseY, [-0.5, 0.5], [12, -12]);
     const rotateY = useTransform(mouseX, [-0.5, 0.5], [-12, 12]);
 
-    // Glare effect movement
-    const glareX = useTransform(mouseX, [-0.5, 0.5], ["0%", "100%"]);
-    const glareY = useTransform(mouseY, [-0.5, 0.5], ["0%", "100%"]);
 
     function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
         if (!ref.current) return;

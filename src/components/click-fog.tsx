@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useMediaQuery } from "@/lib/use-client";
 
 type Burst = {
     id: number;
@@ -11,10 +12,9 @@ type Burst = {
 
 export function ClickFog() {
     const [bursts, setBursts] = useState<Burst[]>([]);
-    const [isPointer, setIsPointer] = useState(false);
+    const isPointer = useMediaQuery("(pointer: fine)");
 
     useEffect(() => {
-        setIsPointer(window.matchMedia("(pointer: fine)").matches);
 
         const handleClick = (e: MouseEvent) => {
             if (!window.matchMedia("(pointer: fine)").matches) return;

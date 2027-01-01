@@ -5,7 +5,6 @@ import { useFrame } from "@react-three/fiber";
 import { useRef, useState } from "react";
 import * as THREE from "three";
 import { useIntro } from "./intro-context";
-import gsap from "gsap";
 
 export function MrCoderNode() {
     const meshRef = useRef<THREE.Mesh>(null);

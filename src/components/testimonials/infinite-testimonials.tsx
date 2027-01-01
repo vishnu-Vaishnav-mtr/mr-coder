@@ -36,7 +36,7 @@ export function InfiniteTestimonials({
                             <FaQuoteLeft className="mb-4 text-2xl text-cyan-500/40" />
 
                             <p className="mb-6 text-sm leading-relaxed text-slate-300">
-                                "{testimonial.quote}"
+                                &ldquo;{testimonial.quote}&rdquo;
                             </p>
 
                             <div className="flex items-center gap-3">

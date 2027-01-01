@@ -3,7 +3,19 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Stars, PerspectiveCamera, Line, Instance, Instances, Float } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
-import { Suspense, useMemo, useRef, useEffect, useState } from "react";
+import { Suspense, useMemo, useRef, useEffect } from "react";
+import { useIsMounted, useMediaQuery } from "@/lib/use-client";
+
+function generateNodes(count: number) {
+    const temp: { pos: THREE.Vector3; scale: number }[] = [];
+    for (let i = 0; i < count; i++) {
+        const x = (Math.random() - 0.5) * 60; // Spread
+        const y = (Math.random() - 0.5) * 40;
+        const z = (Math.random() - 0.5) * 30 - 5;
+        temp.push({ pos: new THREE.Vector3(x, y, z), scale: 1.0 + Math.random() * 0.5 });
+    }
+    return temp;
+}
 import * as THREE from "three";
 import { MrCoderNode } from "./mr-coder-node";
 import { useIntro } from "./intro-context";
@@ -44,16 +56,8 @@ function NetworkConnections({ nodes }: { nodes: THREE.Vector3[] }) {
 function NetworkBackground() {
     const count = 15; // Reduced from 25 for huge performance gain
     const { phase } = useIntro();
-    const nodes = useMemo(() => {
-        const temp = [];
-        for (let i = 0; i < count; i++) {
-            const x = (Math.random() - 0.5) * 60; // Spread
-            const y = (Math.random() - 0.5) * 40;
-            const z = (Math.random() - 0.5) * 30 - 5;
-            temp.push(new THREE.Vector3(x, y, z));
-        }
-        return temp;
-    }, []);
+    const nodeData = useMemo(() => generateNodes(count), []);
+    const nodes = useMemo(() => nodeData.map((n) => n.pos), [nodeData]);
 
     const groupRef = useRef<THREE.Group>(null);
 
@@ -77,8 +81,8 @@ function NetworkBackground() {
                     color="#06b6d4"
                     toneMapped={false}
                 />
-                {nodes.map((pos, i) => (
-                    <Instance key={i} position={pos} scale={1.0 + Math.random() * 0.5} />
+                {nodeData.map((n, i) => (
+                    <Instance key={i} position={n.pos} scale={n.scale} />
                 ))}
             </Instances>
             <NetworkConnections nodes={nodes} />
@@ -112,9 +116,9 @@ function CameraController() {
             const targetX = state.pointer.x * 1.5; // Reduced parallax intensity
             const targetY = state.pointer.y * 1.5;
 
-            camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, 0.03);
-            camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, 0.03);
-            camera.lookAt(0, 0, 0);
+            state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetX, 0.03);
+            state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetY, 0.03);
+            state.camera.lookAt(0, 0, 0);
         }
     });
 
@@ -122,13 +126,8 @@ function CameraController() {
 }
 
 export function NeuralNetworkScene() {
-    const [isMobile, setIsMobile] = useState(true);
-    const [isMounted, setIsMounted] = useState(false);
-    
-    useEffect(() => {
-        setIsMounted(true);
-        setIsMobile(window.innerWidth < 768);
-    }, []);
+    const isMounted = useIsMounted();
+    const isMobile = useMediaQuery("(max-width: 767px)", true);
 
     return (
         <div className="fixed inset-0 z-0 bg-slate-950">

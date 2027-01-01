@@ -20,6 +20,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
         // (Or comment out entirely to show every time)
         const seen = sessionStorage.getItem("intro_seen");
         if (seen === "true") {
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage is client-only; must run after hydration
             setPhase("complete");
         }
     }, []);

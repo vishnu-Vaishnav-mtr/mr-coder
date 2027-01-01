@@ -19,11 +19,11 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
         if (!isAutoPlaying) return;
 
         const interval = setInterval(() => {
-            nextSlide();
+            setCurrentIndex((prev) => (prev + 1) % testimonials.length);
         }, 5000);
 
         return () => clearInterval(interval);
-    }, [currentIndex, isAutoPlaying]);
+    }, [currentIndex, isAutoPlaying, testimonials.length]);
 
     const nextSlide = () => {
         setCurrentIndex((prev) => (prev + 1) % testimonials.length);
@@ -56,7 +56,7 @@ export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) 
                         <FaQuoteLeft className="mb-6 text-4xl text-cyan-500/50" />
 
                         <p className="mb-8 text-xl font-medium leading-relaxed text-white md:text-2xl lg:text-3xl">
-                            "{testimonials[currentIndex].quote}"
+                            &ldquo;{testimonials[currentIndex].quote}&rdquo;
                         </p>
 
                         <div className="flex flex-col items-center gap-4">

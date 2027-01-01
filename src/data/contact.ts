@@ -1,5 +1,5 @@
 import { IconType } from "react-icons";
-import { FiGithub, FiLinkedin, FiMail, FiInstagram } from "react-icons/fi";
+import { FiLinkedin, FiMail, FiInstagram } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 
 export interface SocialLink {

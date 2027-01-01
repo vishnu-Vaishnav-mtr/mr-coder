@@ -70,9 +70,9 @@ export function Footer() {
 
                 {/* Contact / CTA */}
                 <div className="flex flex-col gap-4">
-                    <h3 className="font-semibold text-white">Let's Connect</h3>
+                    <h3 className="font-semibold text-white">Let&apos;s Connect</h3>
                     <p className="leading-relaxed">
-                        Have a project in mind? Let's build something extraordinary together.
+                        Have a project in mind? Let&apos;s build something extraordinary together.
                     </p>
                     <Link
                         href="/contact"

@@ -9,7 +9,6 @@ import { ViewportLoader } from "@/components/viewport-loader";
 const AboutSection = dynamic(() => import("@/components/about-section").then(m => m.AboutSection));
 const Skills = dynamic(() => import("@/components/skills").then(m => m.Skills));
 const CommerceShowcase = dynamic(() => import("@/components/commerce-showcase").then(m => m.CommerceShowcase));
-const Testimonials = dynamic(() => import("@/components/testimonials").then(m => m.Testimonials));
 const Contact = dynamic(() => import("@/components/contact").then(m => m.Contact));
 
 // WebGL Blobs (No SSR processing, heavy code split)

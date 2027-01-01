@@ -20,7 +20,7 @@ export function LetsConnect() {
                         Ready to start a project?
                     </h2>
                     <p className="mb-6 sm:mb-8 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto px-2 sm:px-0">
-                        Whether it's a custom Shopify theme, a high-performance WordPress site, or a complex web app, I'm just a message away.
+                        Whether it&apos;s a custom Shopify theme, a high-performance WordPress site, or a complex web app, I&apos;m just a message away.
                     </p>
 
                     <Link

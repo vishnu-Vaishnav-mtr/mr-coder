@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useIsMounted, useMediaQuery } from "@/lib/use-client";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 export function CursorSpotlight() {
-  const [mounted, setMounted] = useState(false);
-  const [isPointer, setIsPointer] = useState(false);
+  const mounted = useIsMounted();
+  const isPointer = useMediaQuery("(pointer: fine)");
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -24,11 +25,8 @@ export function CursorSpotlight() {
 
   useEffect(() => {
     const hasPointer = window.matchMedia("(pointer: fine)").matches;
-    setIsPointer(hasPointer);
     if (!hasPointer) return;
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
     
     let frame: number;
     const handler = (event: MouseEvent) => {
