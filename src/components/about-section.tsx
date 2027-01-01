@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform, AnimatePresence, useMotionValue, useSpring, useInView } from "framer-motion";
+import { motion, useScroll, AnimatePresence, useInView } from "framer-motion";
 import { TiltCard } from "@/components/tilt-card";
 import { SiShopify, SiWordpress } from "react-icons/si";
-import { FiMonitor, FiUsers, FiBookOpen, FiBriefcase } from "react-icons/fi";
+import { FiBookOpen, FiBriefcase } from "react-icons/fi";
 import Image from "next/image";
 
 const roles = [
@@ -100,13 +100,6 @@ export function AboutSection() {
         offset: ["start 80%", "end 50%"],
     });
 
-    // Extremely tight spring to just smooth out the mouse wheel steps without floating
-    const smoothProgress = useSpring(scrollYProgress, {
-        stiffness: 400,
-        damping: 60,
-        mass: 0.1,
-        restDelta: 0.001
-    });
 
     const videoRef = useRef<HTMLVideoElement>(null);
     const isVideoInView = useInView(videoRef, { margin: "-100px", once: false });

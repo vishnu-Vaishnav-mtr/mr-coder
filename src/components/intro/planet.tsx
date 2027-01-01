@@ -23,7 +23,7 @@ export function Planet({ size, distance, speed, color, ring }: PlanetProps) {
         angle.current = Math.random() * Math.PI * 2;
     }, []);
 
-    useFrame((state) => {
+    useFrame(() => {
         if (groupRef.current) {
             // Orbit Logic
             angle.current += speed * 0.01;

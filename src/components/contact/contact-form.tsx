@@ -32,7 +32,7 @@ export function ContactForm() {
                 setErrorMsg(errData.error || "Something went wrong.");
                 setStatus("error");
             }
-        } catch (error) {
+        } catch {
             setErrorMsg("Network error. Please try again.");
             setStatus("error");
         }
@@ -46,7 +46,7 @@ export function ContactForm() {
                 </div>
                 <h3 className="mb-2 text-2xl font-bold text-white">Message Sent!</h3>
                 <p className="text-slate-400">
-                    Thank you for reaching out. I'll get back to you inside 24 hours.
+                    Thank you for reaching out. I&apos;ll get back to you inside 24 hours.
                 </p>
                 <button
                     onClick={() => setStatus("idle")}

@@ -49,7 +49,7 @@ export function Earth({ distance, speed }: EarthProps) {
         })
     }, []);
 
-    useFrame((state) => {
+    useFrame(() => {
         // Stop orbit when transitioning
         if (phase === "idle" && groupRef.current) {
             angle.current += speed * 0.005;

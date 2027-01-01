@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState, useCallback, Suspense } from "react";
+import { useState, useCallback, Suspense, useRef } from "react";
+import { useIsMounted, useMediaQuery } from "@/lib/use-client";
 import { Canvas } from "@react-three/fiber";
 import { GameScene } from "./game-scene";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 
 import { ViewportLoader } from "@/components/viewport-loader";
 import { useQualityProfile } from "@/lib/quality";
@@ -21,13 +22,10 @@ export function SkillLab() {
         setTimeout(() => setLastCollected(null), 1000);
     }, []);
 
-    const [isMounted, setIsMounted] = useState(false);
-    const [isMobile, setIsMobile] = useState(true);
-    
-    useEffect(() => {
-        setIsMounted(true);
-        setIsMobile(window.innerWidth < 768);
-    }, []);
+    const isMounted = useIsMounted();
+    const isMobile = useMediaQuery("(max-width: 767px)", true);
+    const sceneRef = useRef<HTMLDivElement>(null);
+    const sceneActive = useInView(sceneRef, { margin: "200px" });
 
     return (
         <section
@@ -78,13 +76,13 @@ export function SkillLab() {
                 </AnimatePresence>
             </div>
 
-            <div className="absolute inset-0 z-0">
+            <div ref={sceneRef} className="absolute inset-0 z-0">
                 <ViewportLoader minHeight="100%">
                     {isMounted && (
                         <Canvas 
                             dpr={isMobile ? [0.5, 1] : quality === 'high' ? [1, 2] : quality === 'medium' ? [1, 1.5] : [1, 1]} 
                             camera={{ position: [0, 0, 10], fov: 45 }}
-                            frameloop={isMobile ? "demand" : "always"}
+                            frameloop={!sceneActive ? "never" : isMobile ? "demand" : "always"}
                         >
                             <color attach="background" args={['#020617']} />
                             <Suspense fallback={null}>

@@ -2,7 +2,8 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Stars, PerspectiveCamera, OrbitControls } from "@react-three/drei";
-import { Suspense, useRef, useState, useEffect } from "react";
+import { Suspense, useRef } from "react";
+import { useIsMounted, useMediaQuery } from "@/lib/use-client";
 import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import { useIntro } from "./intro-context";
 import * as THREE from "three";
@@ -37,16 +38,8 @@ function SceneLights() {
 export function SolarSystemScene() {
     const { phase } = useIntro();
     const camRef = useRef<THREE.PerspectiveCamera>(null);
-    const [isMobile, setIsMobile] = useState(true);
-    const [isMounted, setIsMounted] = useState(false);
-
-    useEffect(() => {
-        setIsMounted(true);
-        setIsMobile(window.innerWidth < 768);
-        const handleResize = () => setIsMobile(window.innerWidth < 768);
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
+    const isMobile = useMediaQuery("(max-width: 767px)", true);
+    const isMounted = useIsMounted();
 
     if (phase === "complete") return null;
 

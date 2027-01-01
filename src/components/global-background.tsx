@@ -1,28 +1,34 @@
 "use client";
 
-import { useRef, useMemo, Suspense, useEffect, useState } from "react";
+import { useRef, useMemo, Suspense } from "react";
+import * as THREE from "three";
+import { useIsMounted } from "@/lib/use-client";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial } from "@react-three/drei";
 
 import { useQualityProfile } from "@/lib/quality";
 
-function StarField(props: any) {
+function generateSphere(count: number) {
+    const points = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+        const r = 1.2 * Math.sqrt(Math.random());
+        const theta = Math.random() * 2 * Math.PI;
+        const phi = Math.acos(2 * Math.random() - 1);
+        points[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        points[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        points[i * 3 + 2] = r * Math.cos(phi);
+    }
+    return points;
+}
+
+function StarField(props: Partial<React.ComponentProps<typeof Points>>) {
     const quality = useQualityProfile();
-    const ref = useRef<any>(null);
+    const ref = useRef<THREE.Points>(null);
 
     // Generate points - adaptive based on hardware quality
     const sphere = useMemo(() => {
         const count = quality === "high" ? 500 : quality === "medium" ? 250 : 100;
-        const points = new Float32Array(count * 3);
-        for (let i = 0; i < count; i++) {
-            const r = 1.2 * Math.sqrt(Math.random());
-            const theta = Math.random() * 2 * Math.PI;
-            const phi = Math.acos(2 * Math.random() - 1);
-            points[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-            points[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-            points[i * 3 + 2] = r * Math.cos(phi);
-        }
-        return points;
+        return generateSphere(count);
     }, [quality]);
 
     useFrame((state, delta) => {
@@ -50,11 +56,7 @@ function StarField(props: any) {
 }
 
 export function GlobalBackground() {
-    const [isMounted, setIsMounted] = useState(false);
-    
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
+    const isMounted = useIsMounted();
 
     // Wait for mount to avoid hydration mismatch, but maintain standard layout
     if (!isMounted) {

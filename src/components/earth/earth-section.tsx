@@ -1,23 +1,22 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useIsMounted } from "@/lib/use-client";
 
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { EarthScene } from "./earth-scene";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 import { ViewportLoader } from "@/components/viewport-loader";
 import { useQualityProfile } from "@/lib/quality";
 
 export function EarthSection() {
-    const [isMounted, setIsMounted] = useState(false);
+    const isMounted = useIsMounted();
     const quality = useQualityProfile();
+    const sceneRef = useRef<HTMLDivElement>(null);
+    const sceneActive = useInView(sceneRef, { margin: "200px" });
     
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
-
     return (
         <section className="relative h-[800px] w-full overflow-hidden bg-slate-950">
             {/* UI Overlay */}
@@ -42,13 +41,13 @@ export function EarthSection() {
             </div>
 
             {/* Canvas implementation */}
-            <div className="absolute inset-0 z-0">
+            <div ref={sceneRef} className="absolute inset-0 z-0">
                <ViewportLoader minHeight="100%">
                    {isMounted && (
                         <Canvas 
                             dpr={quality === 'high' ? [1, 2] : quality === 'medium' ? [1, 1.5] : [0.5, 1]} 
                             camera={{ position: [0, 0, 6], fov: 45 }}
-                            frameloop={quality === 'low' ? "demand" : "always"}
+                            frameloop={!sceneActive ? "never" : quality === 'low' ? "demand" : "always"}
                         >
                             <EarthScene />
                             <OrbitControls

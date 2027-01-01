@@ -7,7 +7,6 @@ import { ProjectCard } from "@/components/projects/project-card";
 import { projectsData } from "@/data/projects";
 
 export function CommerceShowcase({
-    onHireClick,
 }: {
     onHireClick: () => void;
 }) {

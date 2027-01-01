@@ -37,7 +37,7 @@ export function LetsWorkTogether() {
 
                 <p className="mb-10 text-lg text-slate-400 md:text-xl">
                     From high-conversion Shopify stores to custom web applications,
-                    let's build something extraordinary together.
+                    let&apos;s build something extraordinary together.
                 </p>
 
                 <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">

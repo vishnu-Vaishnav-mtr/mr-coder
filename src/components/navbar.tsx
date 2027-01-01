@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useMotionValueEvent, useScroll, AnimatePresence } from "framer-motion";
@@ -19,6 +19,7 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function Navbar({ onHireClick }: NavbarProps) {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);

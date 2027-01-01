@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
     motion,
-    useInView,
     useSpring,
     useTransform,
     useMotionTemplate,
